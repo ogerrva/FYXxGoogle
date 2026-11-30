@@ -18,7 +18,7 @@ $$/           $/      $$/   $$/  $$/   $$/    $$$$$$/   $$$$$$/   $$$$$$/     $$
 
 ---
 
-[![Repo: FYXxGoogle](https://img.shields.io/badge/Project-FYXxGoogle-blueviolet?style=for-the-badge&logo=github)](https://github.com/ogerrva/FYXxGoogle)
+[![GitHub Release](https://img.shields.io/github/v/release/ogerrva/FYXxGoogle?style=for-the-badge&color=7928CA&logo=github)](https://github.com/ogerrva/FYXxGoogle/releases/latest)
 [![Status: 100% Functional](https://img.shields.io/badge/Status-100%25%20Functional-00c853?style=for-the-badge)](https://github.com/ogerrva/FYXxGoogle)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](https://microsoft.com)
 [![Engine: Pure Google](https://img.shields.io/badge/Engine-Google%20Search-4285F4?style=for-the-badge&logo=google)](https://google.com)
@@ -31,31 +31,45 @@ $$/           $/      $$/   $$/  $$/   $$/    $$$$$$/   $$$$$$/   $$$$$$/     $$
   O <b>FYXxGoogle</b> aplica diretivas locais avançadas no Windows para fixar a logo e a página oficial do Google na Nova Guia e na barra de endereços — sem instalar extensões pesadas em segundo plano.
 </p>
 
-[⚡ Execução em 1 Linha (CMD)](#-execucao-rapida-em-1-linha-cmd) • [🎯 O que muda](#-o-que-o-fyxxgoogle-faz) • [🔬 Como funciona o Fake MDM](#-por-que-funciona-o-segredo-do-fake-mdm) • [🔄 Como Restaurar](#-como-desfazer-e-restaurar)
+[⚡ Comando Curto (1 Linha)](#-comando-curto-1-clique-sem-baixar-nada) • [📥 Download Direto (.BAT / .ZIP)](#-download-direto-executável) • [🎯 O que muda](#-o-que-o-fyxxgoogle-faz) • [🔬 Como funciona](#-por-que-funciona-o-segredo-do-fake-mdm) • [🔄 Como Restaurar](#-como-desfazer-e-restaurar)
 
 ---
 
 </div>
 
-## 💥 O Problema que o FYXxGoogle Resolve
+## ⚡ Comando Curto (1 Clique, Sem Baixar Nada)
 
-Se você já tentou colocar o Google no Microsoft Edge, percebeu que a Microsoft força o Bing a todo custo:
-* ❌ Ao abrir uma **Nova Guia (`Ctrl + T`)**, a logo da Microsoft e a barra do Bing continuam lá.
-* ❌ O Edge simplesmente **ignora** a política corporativa de trocar a página da nova aba em computadores pessoais/domésticos.
-* ❌ A barra lateral empurra o Copilot/Bing Chat e a busca visual do Bing em imagens.
-* ❌ O Windows polui a pesquisa do Menu Iniciar com resultados do Bing na web.
+Você não precisa baixar nenhum arquivo se não quiser. Basta rodar um dos comandos curtos abaixo:
 
-> **O FYXxGoogle resolve tudo em menos de 5 segundos diretamente pelo Registro do Windows.**
+### 🔹 No Prompt de Comando (CMD):
+Abra o **CMD como Administrador** e cole:
+
+```cmd
+powershell -c "irm is.gd/fyxxgoogle|iex"
+```
+
+### 🔹 No PowerShell / Terminal:
+Abra o **PowerShell como Administrador** e cole:
+
+```powershell
+irm is.gd/fyxxgoogle | iex
+```
+
+> *(Se você preferir o link direto do GitHub sem encurtador: `irm https://raw.githubusercontent.com/ogerrva/FYXxGoogle/main/run.ps1 | iex`)*
 
 ---
 
-## ⚡ Execução Rápida em 1 Linha (CMD)
+## 📥 Download Direto (Executável / Release)
 
-Basta abrir o **Prompt de Comando (CMD) como Administrador** e colar o comando único abaixo:
+Prefere baixar o arquivo pronto para dar dois cliques ou levar em um pendrive?
 
-```cmd
-reg add "HKLM\SOFTWARE\Microsoft\Enrollments\FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF" /v EnrollmentState /t REG_DWORD /d 1 /f && reg add "HKLM\SOFTWARE\Microsoft\Enrollments\FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF" /v EnrollmentType /t REG_DWORD /d 0 /f && reg add "HKLM\SOFTWARE\Microsoft\Enrollments\FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF" /v IsFederated /t REG_DWORD /d 0 /f && reg add "HKLM\SOFTWARE\Microsoft\Enrollments\FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF" /v UPN /t REG_SZ /d "user@Fake-MDM-Provider.local" /f && reg add "HKLM\SOFTWARE\Microsoft\Provisioning\OMADM\Accounts\FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF" /v Flags /t REG_DWORD /d 14089087 /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v NewTabPageLocation /t REG_SZ /d "https://www.google.com" /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge\Recommended" /v NewTabPageLocation /t REG_SZ /d "https://www.google.com" /f && reg add "HKCU\Software\Policies\Microsoft\Edge" /v NewTabPageLocation /t REG_SZ /d "https://www.google.com" /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v RestoreOnStartup /t REG_DWORD /d 5 /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v DefaultSearchProviderEnabled /t REG_DWORD /d 1 /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v DefaultSearchProviderName /t REG_SZ /d "Google" /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v DefaultSearchProviderSearchURL /t REG_SZ /d "https://www.google.com/search?q={searchTerms}" /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v DefaultSearchProviderSuggestURL /t REG_SZ /d "https://www.google.com/complete/search?output=chrome&q={searchTerms}" /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v DefaultSearchProviderIconURL /t REG_SZ /d "https://www.google.com/favicon.ico" /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v NewTabPageSearchBox /t REG_SZ /d "redirect" /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v StartupBoostEnabled /t REG_DWORD /d 0 /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v BackgroundModeEnabled /t REG_DWORD /d 0 /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v HubsSidebarEnabled /t REG_DWORD /d 0 /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v VisualSearchEnabled /t REG_DWORD /d 0 /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v SearchbarAllowed /t REG_DWORD /d 0 /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v ShowRecommendationsEnabled /t REG_DWORD /d 0 /f && reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v DefaultBrowserSettingsCampaignEnabled /t REG_DWORD /d 0 /f && reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Search" /v BingSearchEnabled /t REG_DWORD /d 0 /f && taskkill /F /IM msedge.exe
-```
+| Arquivo | Descrição | Download |
+| :--- | :--- | :---: |
+| 🚀 **`FYXxGoogle.bat`** | **Executável direto (Recomendado)**. Basta baixar e dar 2 cliques. Auto-solicita privilégios de Administrador. | [**Baixar .BAT**](https://github.com/ogerrva/FYXxGoogle/releases/latest/download/FYXxGoogle.bat) |
+| 📦 **`FYXxGoogle-v1.0.0.zip`** | Pacote completo com todos os scripts (.bat e .ps1), desinstalador e documentação. | [**Baixar .ZIP**](https://github.com/ogerrva/FYXxGoogle/releases/latest/download/FYXxGoogle-v1.0.0.zip) |
+| 🔄 **`Restaurar_Padrao_Edge.bat`** | Script de reversão para restaurar os padrões de fábrica do Edge a qualquer momento. | [**Baixar Restaurador**](https://github.com/ogerrva/FYXxGoogle/releases/latest/download/Restaurar_Padrao_Edge.bat) |
+
+👉 Ou veja todos os arquivos na página oficial de **[Releases](https://github.com/ogerrva/FYXxGoogle/releases/latest)**.
 
 ---
 
@@ -85,24 +99,28 @@ O **FYXxGoogle** contorna essa barreira de forma inteligente:
 
 ---
 
-## 📁 Estrutura do Projeto
+## 📁 Estrutura do Repositório
 
 ```text
 FYXxGoogle/
+├── FYXxGoogle.bat                    # Executável portátil principal em lote
+├── run.ps1                           # Script em nuvem para o comando curto de 1 linha
 ├── scripts/
-│   ├── Remover_Bing_Definir_Google.bat   # Script interativo em lote (.bat)
-│   ├── Restaurar_Padrao_Edge.bat         # Desfaz as alterações e volta ao original
-│   ├── configure.ps1                     # Script para PowerShell moderno
-│   └── restore.ps1                       # Restauração em PowerShell
-├── LICENSE                               # Licença MIT
-└── README.md                             # Documentação Oficial
+│   ├── configure.ps1                 # Script para PowerShell local
+│   ├── Remover_Bing_Definir_Google.bat # Script interativo
+│   └── Restaurar_Padrao_Edge.bat     # Restaura os padrões de fábrica do Edge
+├── LICENSE                           # Licença MIT
+└── README.md                         # Documentação Oficial
 ```
 
 ---
 
 ## 🔄 Como Desfazer e Restaurar
 
-Se por qualquer motivo você desejar voltar às configurações originais de fábrica do Edge com o Bing, basta rodar no CMD como Administrador:
+Se por qualquer motivo você desejar voltar às configurações originais de fábrica do Edge com o Bing:
+
+1. Baixe ou execute o script **`Restaurar_Padrao_Edge.bat`**.
+2. Ou cole no Prompt de Comando (CMD) como Administrador:
 
 ```cmd
 reg delete "HKLM\SOFTWARE\Policies\Microsoft\Edge" /f && reg delete "HKCU\Software\Policies\Microsoft\Edge" /f && reg delete "HKLM\SOFTWARE\Microsoft\Enrollments\FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF" /f && reg delete "HKLM\SOFTWARE\Microsoft\Provisioning\OMADM\Accounts\FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF" /f && taskkill /F /IM msedge.exe

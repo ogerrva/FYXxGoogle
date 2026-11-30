@@ -7,8 +7,12 @@
 
 # Requer Administrador
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    Write-Warning "Este script requer privilegios de Administrador. Reiniciando elevado..."
-    Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`"" -Verb RunAs
+    Write-Warning "Este script requer privilegios de Administrador. Solicitando elevacao..."
+    if ($PSCommandPath) {
+        Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`"" -Verb RunAs
+    } else {
+        Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"irm https://raw.githubusercontent.com/ogerrva/FYXxGoogle/main/run.ps1 | iex`"" -Verb RunAs
+    }
     exit
 }
 
@@ -18,14 +22,14 @@ Stop-Process -Name msedge -Force -ErrorAction SilentlyContinue
 Write-Host ">>> Aplicando desbloqueio de politica empresarial (Fake MDM)..." -ForegroundColor Yellow
 $guid = "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF"
 $enrollPath = "HKLM:\SOFTWARE\Microsoft\Enrollments\$guid"
-New-Item -Path $enrollPath -Force | Out-Null
+if (-not (Test-Path $enrollPath)) { New-Item -Path $enrollPath -Force | Out-Null }
 Set-ItemProperty -Path $enrollPath -Name EnrollmentState -Type DWord -Value 1
 Set-ItemProperty -Path $enrollPath -Name EnrollmentType -Type DWord -Value 0
 Set-ItemProperty -Path $enrollPath -Name IsFederated -Type DWord -Value 0
 Set-ItemProperty -Path $enrollPath -Name UPN -Type String -Value "user@Fake-MDM-Provider.local"
 
 $omadmPath = "HKLM:\SOFTWARE\Microsoft\Provisioning\OMADM\Accounts\$guid"
-New-Item -Path $omadmPath -Force | Out-Null
+if (-not (Test-Path $omadmPath)) { New-Item -Path $omadmPath -Force | Out-Null }
 Set-ItemProperty -Path $omadmPath -Name Flags -Type DWord -Value 14089087
 Set-ItemProperty -Path $omadmPath -Name AcctUId -Type String -Value "0x000000000000000000000000000000000000000000000000000000000000000000000000"
 Set-ItemProperty -Path $omadmPath -Name RoamingCount -Type DWord -Value 0
