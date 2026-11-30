@@ -31,31 +31,29 @@ $$/           $/      $$/   $$/  $$/   $$/    $$$$$$/   $$$$$$/   $$$$$$/     $$
   O <b>FYXxGoogle</b> aplica diretivas locais avançadas no Windows para fixar a logo e a página oficial do Google na Nova Guia e na barra de endereços — sem instalar extensões pesadas em segundo plano.
 </p>
 
-[⚡ Comando Curto (1 Linha)](#-comando-curto-1-clique-sem-baixar-nada) • [📥 Download Direto (.BAT / .ZIP)](#-download-direto-executável) • [🎯 O que muda](#-o-que-o-fyxxgoogle-faz) • [🔬 Como funciona](#-por-que-funciona-o-segredo-do-fake-mdm) • [🔄 Como Restaurar](#-como-desfazer-e-restaurar)
+[⚡ Executar em 1 Linha](#-execucao-rapida-em-1-linha-sem-baixar-nada) • [📥 Download Direto (.BAT / .ZIP)](#-download-direto-executável) • [🎯 O que muda](#-o-que-o-fyxxgoogle-faz) • [🔬 Como funciona](#-por-que-funciona-o-segredo-do-fake-mdm) • [🔄 Como Restaurar](#-como-desfazer-e-restaurar)
 
 ---
 
 </div>
 
-## ⚡ Comando Curto (1 Clique, Sem Baixar Nada)
+## ⚡ Execução Rápida em 1 Linha (Sem Baixar Nada)
 
-Você não precisa baixar nenhum arquivo se não quiser. Basta rodar um dos comandos curtos abaixo:
+Execute diretamente via terminal no seu computador:
 
 ### 🔹 No Prompt de Comando (CMD):
-Abra o **CMD como Administrador** e cole:
+Abra o **Prompt de Comando (CMD) como Administrador** e cole:
 
 ```cmd
-powershell -c "irm is.gd/fyxxgoogle|iex"
+curl -sL https://raw.githubusercontent.com/ogerrva/FYXxGoogle/main/FYXxGoogle.bat -o %temp%\fyx.bat && %temp%\fyx.bat
 ```
 
 ### 🔹 No PowerShell / Terminal:
 Abra o **PowerShell como Administrador** e cole:
 
 ```powershell
-irm is.gd/fyxxgoogle | iex
+irm https://raw.githubusercontent.com/ogerrva/FYXxGoogle/main/run.ps1 | iex
 ```
-
-> *(Se você preferir o link direto do GitHub sem encurtador: `irm https://raw.githubusercontent.com/ogerrva/FYXxGoogle/main/run.ps1 | iex`)*
 
 ---
 
@@ -104,7 +102,7 @@ O **FYXxGoogle** contorna essa barreira de forma inteligente:
 ```text
 FYXxGoogle/
 ├── FYXxGoogle.bat                    # Executável portátil principal em lote
-├── run.ps1                           # Script em nuvem para o comando curto de 1 linha
+├── run.ps1                           # Script em nuvem para o comando rápido de 1 linha
 ├── scripts/
 │   ├── configure.ps1                 # Script para PowerShell local
 │   ├── Remover_Bing_Definir_Google.bat # Script interativo
