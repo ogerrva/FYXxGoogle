@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "FYXxGoogle InPrivate",
+  "version": "1.1.0",
+  "description": "Abre o Google automaticamente em guias InPrivate e redireciona buscas do Bing para o Google.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "incognito": "spanning",
+  "permissions": [
+    "tabs",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://*.bing.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "bing_to_google",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}
